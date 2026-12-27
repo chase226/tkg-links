@@ -2,6 +2,8 @@
 
 Mobile-first conversion page for Chase Kincer, The Kincer Group, and AIRES.
 
+Live: https://chase226.github.io/tkg-links/
+
 ## Edit links in 10 seconds
 
 Open `src/config/links.ts`.
