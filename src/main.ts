@@ -54,6 +54,7 @@ function render(): void {
             width="900"
             height="1126"
           />
+          <div class="hero-top-fade" aria-hidden="true"></div>
           <div class="hero-fade">
             <h1 class="name">${escapeHtml(PROFILE.name)}</h1>
             <p class="role">${escapeHtml(PROFILE.subtitle)}</p>
