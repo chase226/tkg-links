@@ -4,6 +4,10 @@ Mobile-first conversion page for Chase Kincer, The Kincer Group, and AIRES.
 
 Live: https://chase226.github.io/tkg-links/
 
+AIRES sales page: https://chase226.github.io/tkg-links/aires/
+
+The AIRES app lives in `aires/`. Stripe payment links stay in `aires/src/config/catalog.ts` until they exist. Thank-you pages use `#/thank-you/<slug>` and also accept `/aires/thank-you/<slug>`. Delivery downloads are loaded only on those thank-you pages.
+
 ## Edit links in 10 seconds
 
 Open `src/config/links.ts`.

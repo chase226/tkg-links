@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AIRES</title>
+    <script>
+      (function () {
+        var path = location.pathname
+        var match = path.match(/\/thank-you\/([^/]+)\/?$/)
+        var base = path.replace(/\/thank-you\/[^/]+\/?$/, '/')
+        if (!base.endsWith('/')) base += '/'
+        if (match) location.replace(base + '#/thank-you/' + match[1])
+        else location.replace(base.indexOf('/aires') >= 0 ? base.replace(/\/[^/]*$/, '/aires/') : './')
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Opening AIRES.</p>
+  </body>
+</html>
