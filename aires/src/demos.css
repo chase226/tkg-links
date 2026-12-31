@@ -81,15 +81,15 @@
 .st-banner { background: #2196f3; color: white; display: flex; gap: 8px; padding: 8px 10px; font-size: 12px; }
 .st-strip { background: #155f99; color: white; padding: 6px 10px; font-size: 13px; }
 .st-strip.done { background: #1f8a4c; }
-.st-scroll { height: 420px; overflow: auto; }
-.st-photo { width: 188px; height: 99px; object-fit: cover; margin: 10px auto 6px; }
+.st-scroll { height: 380px; overflow: auto; }
+.st-photo { width: 132px; height: 64px; object-fit: cover; margin: 6px auto 2px; }
 .st-address, .st-city, .st-statusline, .st-price { text-align: center; margin: 2px 8px; }
 .st-address, .st-city { font-weight: 700; }
 .st-city { text-transform: uppercase; }
 .st-statusline span { color: #1f8a4c; }
 .st-statusline a { color: #2196f3; text-decoration: none; }
 .st-section { background: #f5f5f5; padding: 8px 10px; margin-top: 8px; color: #666; }
-.st-intro, .st-note, fieldset { padding: 8px 10px; font-size: 14px; }
+.st-intro, .st-note, fieldset { padding: 6px 10px; font-size: 13.5px; }
 fieldset { border: 0; border-top: 1px solid #ddd; margin: 0; }
 legend { font-weight: 600; margin-bottom: 6px; }
 fieldset label { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
@@ -120,6 +120,70 @@ fieldset i.on { background: #2196f3; border-color: #2196f3; box-shadow: inset 0 
   font-weight: 700;
 }
 .st-row { display: flex; justify-content: space-between; padding: 10px; }
+.showing-demo.phase-form .st-listing,
+.showing-demo.phase-approve .st-listing,
+.showing-demo.phase-done .st-listing,
+.showing-demo.phase-form .st-intro,
+.showing-demo.phase-approve .st-intro,
+.showing-demo.phase-done .st-intro,
+.showing-demo.phase-form .st-banner,
+.showing-demo.phase-approve .st-banner,
+.showing-demo.phase-done .st-banner,
+.showing-demo.phase-form .st-note,
+.showing-demo.phase-approve .st-note,
+.showing-demo.phase-done .st-note,
+.showing-demo.phase-form .st-appt,
+.showing-demo.phase-approve .st-appt,
+.showing-demo.phase-done .st-appt {
+  display: none;
+}
+.showing-demo.phase-form fieldset,
+.showing-demo.phase-approve fieldset,
+.showing-demo.phase-done fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 5px 10px 4px;
+}
+.showing-demo.phase-form legend,
+.showing-demo.phase-approve legend,
+.showing-demo.phase-done legend {
+  flex: 1 0 100%;
+}
+.showing-demo.phase-form .st-area,
+.showing-demo.phase-approve .st-area,
+.showing-demo.phase-done .st-area {
+  flex: 1 0 100%;
+}
+.showing-demo.phase-form legend,
+.showing-demo.phase-approve legend,
+.showing-demo.phase-done legend {
+  margin-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.showing-demo.phase-form fieldset label,
+.showing-demo.phase-approve fieldset label,
+.showing-demo.phase-done fieldset label {
+  margin: 2px 0;
+}
+.showing-demo.phase-form .st-area,
+.showing-demo.phase-approve .st-area,
+.showing-demo.phase-done .st-area {
+  min-height: 44px;
+}
+.showing-demo.phase-form .st-section,
+.showing-demo.phase-approve .st-section,
+.showing-demo.phase-done .st-section {
+  margin-top: 0;
+  padding: 6px 10px;
+}
+.showing-demo.phase-form .st-submit,
+.showing-demo.phase-approve .st-submit,
+.showing-demo.phase-done .st-submit {
+  margin: 6px 10px 10px;
+  padding: 10px;
+}
 
 .demo-cursor {
   position: absolute;
@@ -205,8 +269,35 @@ fieldset i.on { background: #2196f3; border-color: #2196f3; box-shadow: inset 0 
   font-size: 12px;
 }
 .map-fallback { inset: 12px; }
-.map-label { top: 10px; left: 10px; max-width: 62%; }
-.map-legend { left: 10px; bottom: 10px; }
+.map-label { top: 10px; left: 10px; max-width: 58%; }
+.map-legend {
+  left: auto;
+  right: 8px;
+  top: 10px;
+  bottom: auto;
+  max-width: 40%;
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 5px 8px;
+}
+.map-stage .maplibregl-ctrl-bottom-right { right: 4px; bottom: 2px; }
+.map-stage .maplibregl-ctrl-attrib {
+  font-size: 10px;
+  line-height: 1.2;
+  max-width: min(100%, 280px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 640px) {
+  .map-stage .maplibregl-ctrl-bottom-right { right: 2px; left: 2px; }
+  .map-stage .maplibregl-ctrl-attrib {
+    max-width: 100%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+}
 .route-table {
   background: #ffffff;
   color: #1c1c1e;
@@ -222,12 +313,14 @@ fieldset i.on { background: #2196f3; border-color: #2196f3; box-shadow: inset 0 
   pointer-events: none;
 }
 .map-chip {
-  background: white;
+  background: #fff;
   color: #111;
   border-radius: 999px;
-  padding: 2px 6px;
+  padding: 3px 7px;
   font-size: 11px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.16), 0 0 0 1px rgba(17, 18, 20, 0.08);
   margin-left: 8px;
   transform: translate3d(0, 6px, 0) scale(0.72);
   opacity: 0;
@@ -242,13 +335,31 @@ fieldset i.on { background: #2196f3; border-color: #2196f3; box-shadow: inset 0 
   transform: translate3d(0, 6px, 0) scale(0.72);
   opacity: 0;
 }
-.map-chip.chip-left {
+.map-chip.chip-0,
+.map-chip.chip-1,
+.map-chip.chip-2 {
   margin-left: 0;
-  margin-right: 8px;
+  margin-right: 26px;
+  position: relative;
 }
-.map-chip.chip-up { position: relative; top: -22px; }
-.map-chip.chip-down { position: relative; top: 18px; left: 10px; }
-.map-chip.chip-left { position: relative; top: -14px; }
+.map-chip.chip-0 { top: 16px; }
+.map-chip.chip-1 { top: -12px; }
+.map-chip.chip-2 { top: -42px; margin-right: 92px; }
+.map-chip.chip-3 {
+  position: relative;
+  margin-left: 42px;
+  top: 30px;
+}
+@media (max-width: 640px) {
+  .map-chip { font-size: 10px; padding: 2px 6px; }
+  .map-chip.chip-0,
+  .map-chip.chip-1 { margin-right: 14px; }
+  .map-chip.chip-0 { top: 14px; }
+  .map-chip.chip-2 { top: -36px; margin-right: 78px; }
+  .map-chip.chip-3 { margin-left: 28px; top: 26px; }
+  .job-stage .map-stage { height: 348px; }
+}
+.bubble { overflow-wrap: anywhere; }
 .route-demo.compact .map-stage { height: 280px; }
 .route-demo.compact .demo-chat { max-height: 240px; overflow: auto; }
 .route-demo.compact .itinerary { max-height: 140px; }

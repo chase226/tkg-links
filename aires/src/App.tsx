@@ -18,10 +18,90 @@ import { readThankYouProduct } from './thankYouRoute'
 
 const ThankYou = lazy(() => import('./ThankYou'))
 
+const heroRuns: Record<BotId, { when: string; drop: string; steps: [string, string][] }> = {
+  'chief-of-staff': {
+    when: 'When the morning starts',
+    drop: 'You drop in the day',
+    steps: [
+      ['Reads the open pieces', 'Brief'],
+      ['Keeps the short list', '3 items'],
+      ['Leaves the rest', 'Later'],
+      ['Drafts the morning note', 'Draft'],
+      ['You pick what to send', 'You'],
+    ],
+  },
+  'buyer-coordinator': {
+    when: 'When showing links come in',
+    drop: 'You drop in the homes',
+    steps: [
+      ['Reads the four links', 'Links'],
+      ['Orders the stops', 'Route'],
+      ['Checks the drive', 'Traffic'],
+      ['Drafts the itinerary', 'Text'],
+      ['You send it', 'You'],
+    ],
+  },
+  'appointment-setter': {
+    when: 'When a lead goes quiet',
+    drop: 'You drop in the lead',
+    steps: [
+      ['Reads the history', 'Lofty'],
+      ['Skips the wrong ones', 'Skip'],
+      ['Finds the quiet lead', 'Lead'],
+      ['Drafts a personal text', 'Draft'],
+      ['You approve the send', 'You'],
+    ],
+  },
+  'sales-coach': {
+    when: 'When a draft sounds generic',
+    drop: 'You drop in the text',
+    steps: [
+      ['Reads the draft', 'Draft'],
+      ['Marks the weak lines', 'Check'],
+      ['Rewrites it in your voice', 'Voice'],
+      ['Asks for one next step', 'Ask'],
+      ['You hit send', 'You'],
+    ],
+  },
+  'transaction-coordinator': {
+    when: 'When a file goes under contract',
+    drop: 'You drop in the dates',
+    steps: [
+      ['Reads the contract dates', 'File'],
+      ['Pulls inspection, financing, title', 'Dates'],
+      ['Keeps the next 7 days', 'List'],
+      ['Flags what is due', 'Due'],
+      ['You confirm the dates', 'You'],
+    ],
+  },
+  'listing-coordinator': {
+    when: 'When showing feedback comes back',
+    drop: 'You drop in the showing',
+    steps: [
+      ['Reads the showing notes', 'Notes'],
+      ['Fills the feedback form', 'Form'],
+      ['Waits for your yes', 'Hold'],
+      ['Drafts the seller report', 'Report'],
+      ['You send the update', 'You'],
+    ],
+  },
+  'dotloop-document-qa': {
+    when: 'When a packet is ready to leave',
+    drop: 'You drop in the file',
+    steps: [
+      ['Reads the packet', 'Pages'],
+      ['Checks each signature', 'Sign'],
+      ['Flags the missing initial', 'Hold'],
+      ['Names the page', 'Page 4'],
+      ['You fix it before title', 'You'],
+    ],
+  },
+}
+
 const faqs = [
   [
     'What do I get for free?',
-    'Join the Skool community free. You get the Chief of Staff starter bot and the free classes. You do not get the full 7-bot team.',
+    'Join the Skool community free. You get the Chief of Staff starter bot and the free classes. You do not get the full team of 7 bots.',
   ],
   [
     'What is AIRES Pro?',
@@ -73,6 +153,13 @@ export default function App() {
     () => bots.find((bot) => bot.id === active) ?? bots[0],
     [active],
   )
+  const heroRun = heroRuns[active]
+
+  useEffect(() => {
+    if (!window.matchMedia('(max-width: 1080px)').matches) return
+    const selected = document.querySelector<HTMLElement>('.job-list .job.on')
+    selected?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
+  }, [active])
 
   function chooseBot(id: BotId) {
     setActive(id)
@@ -121,17 +208,19 @@ export default function App() {
               <span>New</span> AI team for real estate agents
             </p>
             <h1>
-              Hire your
+              Hire your first
               <br />
-              <em>first assistant.</em>
-              <span>
-                An <em>AI team</em> that drafts. You send.
-              </span>
+              <em>assistant.</em>
             </h1>
             <p className="lede">
-              Seven bots for the work between showings. Start free in Skool.
-              Pro is {money(prices.proMonthly)} a month. Install with Chase is{' '}
-              {money(prices.install)} through December.
+              An <em>AI team</em> that drafts. You send. Seven bots for the work
+              between showings.
+            </p>
+            <p className="lede-price">
+              Start free in Skool. Pro is {money(prices.proMonthly)} a month.
+              <br />
+              Install with Chase is {money(prices.install)}. Goes to{' '}
+              {money(prices.installJanuary)} in January.
             </p>
             <div className="hero-actions">
               <a className="btn white" href={skoolCommunityUrl} target="_blank" rel="noreferrer">
@@ -147,13 +236,37 @@ export default function App() {
             </p>
           </div>
           <div className="hero-stage">
-            <BotStage id={active} />
-          </div>
-          <div className="founder">
-            <img src={asset('media/chase.jpg')} alt="Chase Kincer" />
-            <div>
-              <b>Chase Kincer</b>
-              <span>I set these bots up for agents. You keep the work, and you keep the send button.</span>
+            <div className="hero-proof">
+              <article className="quote-card">
+                <img src={asset('media/chase.jpg')} alt="Chase Kincer" />
+                <p>
+                  Built by Chase Kincer,
+                  <br />
+                  Maryland agent and team lead
+                </p>
+              </article>
+              <article className="run-card">
+                <p className="run-when">{heroRun.when}</p>
+                <strong>{heroRun.drop}</strong>
+                <ul>
+                  {heroRun.steps.map(([label, tag]) => (
+                    <li key={label}>
+                      <span className="run-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{label}</span>
+                      <em>{tag}</em>
+                    </li>
+                  ))}
+                </ul>
+                <p className="run-foot">
+                  <span>Example run</span>
+                  <em>Ready for you</em>
+                </p>
+              </article>
+            </div>
+            <div className="hero-demo">
+              <BotStage id={active} />
             </div>
           </div>
         </div>
@@ -176,10 +289,13 @@ export default function App() {
       <section className="section" id="how">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              You ask.
-              <span>The bot drafts.</span>
-            </h2>
+            <div>
+              <p className="sec-pill">How it works</p>
+              <h2>
+                You ask.
+                <span>The bot drafts.</span>
+              </h2>
+            </div>
             <p>
               Each bot has one job. It reads the real task, writes the draft, and
               stops. You stay the person who sends.
@@ -189,7 +305,7 @@ export default function App() {
             <article>
               <b>01</b>
               <h3>Give it the job</h3>
-              <p>A showing list, a quiet lead, a seller update, or a packet.</p>
+              <p>A showing list, a quiet lead, or a seller update.</p>
             </article>
             <article>
               <b>02</b>
@@ -208,12 +324,15 @@ export default function App() {
       <section className="section" id="bots">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              Seven jobs.
-              <span>
-                One <em>AI team.</em>
-              </span>
-            </h2>
+            <div>
+              <p className="sec-pill">The bots</p>
+              <h2>
+                Seven jobs.
+                <span>
+                  One <em>AI team.</em>
+                </span>
+              </h2>
+            </div>
             <p>
               These are the bots in the offer. Pick one and watch the job. The
               live demos use an example listing, not a client file.
@@ -246,10 +365,13 @@ export default function App() {
       <section className="section">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              The free community,
-              <span>as it actually looks.</span>
-            </h2>
+            <div>
+              <p className="sec-pill">Skool</p>
+              <h2>
+                The free community,
+                <span>as it actually looks.</span>
+              </h2>
+            </div>
             <p>Classroom and community screens from the AIRES Skool. The bots use a real listing example.</p>
           </div>
           <div className="shots">
@@ -290,10 +412,13 @@ export default function App() {
       <section className="section" id="skool">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              Free classes.
-              <span>Start in Skool.</span>
-            </h2>
+            <div>
+              <p className="sec-pill">Free classes</p>
+              <h2>
+                Free classes.
+                <span>Start in Skool.</span>
+              </h2>
+            </div>
             <p>Join free, take the classes, and use the Chief of Staff starter bot.</p>
           </div>
           <div className="courses">
@@ -319,10 +444,16 @@ export default function App() {
       <section className="section" id="included">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              What you get,
-              <span>depending on how you start.</span>
-            </h2>
+            <div>
+              <p className="sec-pill">What you get</p>
+              <h2>
+                What you get,
+                <span>
+                  depending on how <br className="narrow-break" />
+                  you start.
+                </span>
+              </h2>
+            </div>
             <p>Free gets you in. Pro keeps the team. Install is Chase setting it up with you.</p>
           </div>
           <div className="gets">
@@ -357,10 +488,13 @@ export default function App() {
       <section className="section" id="plans">
         <div className="w">
           <div className="sec-head">
-            <h2>
-              Start free.
-              <span>Or have Chase install it.</span>
-            </h2>
+            <div>
+              <p className="sec-pill">Plans</p>
+              <h2>
+                Start free.
+                <span>Or have Chase install it.</span>
+              </h2>
+            </div>
             <p>Free and Pro live in Skool. Install, consults, and single bots are on this page.</p>
           </div>
           <div className="plans">
@@ -375,11 +509,14 @@ export default function App() {
                 <li>Free Skool community</li>
                 <li>Chief of Staff starter bot</li>
                 <li>Free classes</li>
-                <li>
-                  Pro is {money(prices.proMonthly)}/mo in Skool: all 7 bots, new
-                  bots monthly, weekly group Q&A, no 1:1
-                </li>
+                <li>Pro is {money(prices.proMonthly)}/mo in Skool</li>
+                <li>All 7 bots, plus new bots monthly</li>
+                <li>Weekly group Q&A, no 1:1</li>
               </ul>
+              <p className="plan-note">
+                <b>Free to start.</b>
+                <span>Pro is {money(prices.proMonthly)} a month in Skool and keeps all 7 bots.</span>
+              </p>
               <div className="plan-actions">
                 <a className="btn ink wide" href={skoolCommunityUrl} target="_blank" rel="noreferrer">
                   Join free on Skool
@@ -500,13 +637,13 @@ export default function App() {
       <section className="section faq" id="faq">
         <div className="w faq-grid">
           <div>
-            <p className="kicker">FAQ</p>
+            <p className="sec-pill">FAQ</p>
             <h2>Good to know</h2>
             <p>Questions about the free community, Pro, and the install.</p>
           </div>
           <div>
-            {faqs.map(([question, answer]) => (
-              <details key={question}>
+            {faqs.map(([question, answer], index) => (
+              <details key={question} open={index === 0}>
                 <summary>{question}</summary>
                 <p>{answer}</p>
               </details>
