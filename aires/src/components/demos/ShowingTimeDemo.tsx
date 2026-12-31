@@ -345,17 +345,19 @@ export function ShowingTimeDemo() {
                 {submitted ? 'Feedback Submitted' : 'Needs Feedback'}
               </div>
               <div className="st-scroll" ref={scrollRef}>
-                <img
-                  className="st-photo"
-                  src={asset('media/bay-ridge-listing.jpg')}
-                  alt="Example waterfront listing photo"
-                />
-                <p className="st-address">4816 Bay Ridge Rd</p>
-                <p className="st-city">ANNAPOLIS, MD 21403</p>
-                <p className="st-statusline">
-                  <span>ACTIVE</span> | <a href="#bots">MDAA2184736</a>
-                </p>
-                <p className="st-price">$1,895,000 | 5 Beds | 4 Baths</p>
+                <div className="st-listing">
+                  <img
+                    className="st-photo"
+                    src={asset('media/bay-ridge-listing.jpg')}
+                    alt="Example waterfront listing photo"
+                  />
+                  <p className="st-address">4816 Bay Ridge Rd</p>
+                  <p className="st-city">ANNAPOLIS, MD 21403</p>
+                  <p className="st-statusline">
+                    <span>ACTIVE</span> | <a href="#bots">MDAA2184736</a>
+                  </p>
+                  <p className="st-price">$1,895,000 | 5 Beds | 4 Baths</p>
+                </div>
                 <div className="st-section">Enter Feedback</div>
                 <p className="st-intro">
                   We value your client&apos;s opinion. Please select from the choices below and fill in any additional
@@ -414,8 +416,8 @@ export function ShowingTimeDemo() {
                 <button className="st-submit" data-q="submit" type="button">
                   Submit Feedback
                 </button>
-                <div className="st-section">Appointment Details</div>
-                <div className="st-row">
+                <div className="st-section st-appt">Appointment Details</div>
+                <div className="st-row st-appt">
                   View Original Appointment <span>›</span>
                 </div>
               </div>

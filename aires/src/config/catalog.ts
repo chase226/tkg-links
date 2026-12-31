@@ -90,7 +90,7 @@ export const bots: Bot[] = [
   {
     id: 'buyer-coordinator',
     name: 'Buyer Coordinator',
-    shortName: 'Buyer Coord.',
+    shortName: 'Buyer',
     job: 'Turn showing links into a route.',
     headline: 'Turn showing links into a route.',
     body: 'Send the homes. It orders the stops, checks the drive, and drafts the itinerary for you to send.',

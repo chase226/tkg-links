@@ -72,36 +72,22 @@ function pointAlong(coords: Coord[], lengths: number[], progress: number): Coord
   return coords[coords.length - 1]
 }
 
-function nearestProgress(coords: Coord[], lengths: number[], point: Coord) {
-  let best = 0
-  let bestDist = Infinity
-  coords.forEach((coord, index) => {
-    const d = dist(coord, point)
-    if (d < bestDist) {
-      bestDist = d
-      best = lengths[index]
+function sliceLine(coords: Coord[], lengths: number[], progress: number): Coord[] {
+  if (coords.length === 0) return []
+  if (progress <= 0) return [coords[0], coords[0]]
+  if (progress >= 1) return coords
+  const tip = pointAlong(coords, lengths, progress)
+  const target = lengths[lengths.length - 1] * progress
+  const sliced: Coord[] = [coords[0]]
+  for (let i = 1; i < coords.length; i += 1) {
+    if (lengths[i] < target) sliced.push(coords[i])
+    else {
+      sliced.push(tip)
+      break
     }
-  })
-  const total = lengths[lengths.length - 1] || 1
-  return best / total
-}
-
-function gradientFor(progress: number) {
-  const p = Math.min(0.992, Math.max(0.001, progress))
-  const fade = Math.min(1, p + 0.018)
-  return [
-    'interpolate',
-    ['linear'],
-    ['line-progress'],
-    0,
-    '#245FE0',
-    p,
-    '#245FE0',
-    fade,
-    'rgba(36, 95, 224, 0)',
-    1,
-    'rgba(36, 95, 224, 0)',
-  ]
+  }
+  if (sliced.length < 2) sliced.push(tip)
+  return sliced
 }
 
 export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
@@ -136,10 +122,16 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
           [-76.547, 38.946],
           [-76.471, 39.077],
         ]
-        const shortStage = mapNode.current.clientHeight < 360
-        const overviewPadding = shortStage
-          ? { top: 28, right: 78, bottom: 58, left: 42 }
-          : { top: 36, right: 86, bottom: 48, left: 42 }
+        const paddingFor = () => {
+          const width = mapNode.current?.clientWidth ?? 480
+          const height = mapNode.current?.clientHeight ?? 360
+          // Narrow job-stage maps need room for the route, not huge chip gutters.
+          if (width < 340) return { top: 46, right: 84, bottom: 82, left: 76 }
+          if (width < 460) return { top: 44, right: 108, bottom: 88, left: 92 }
+          if (height < 380) return { top: 48, right: 132, bottom: 84, left: 146 }
+          return { top: 44, right: 128, bottom: 80, left: 108 }
+        }
+        const overviewPadding = paddingFor()
 
         const map = new maplibregl.Map({
           container: mapNode.current,
@@ -180,7 +172,6 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
           )
           const bestCoords: Coord[] = bestLine?.geometry?.coordinates ?? []
           const lengths = measure(bestCoords)
-          const stopAt = STOPS.map((stop) => nearestProgress(bestCoords, lengths, [stop.lng, stop.lat]))
 
           map.addSource('alts', { type: 'geojson', data: alts })
           map.addSource('best', { type: 'geojson', data: best })
@@ -202,6 +193,17 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             paint: { 'line-color': '#9AA3AD', 'line-width': 4, 'line-opacity': 0.85 },
           })
           map.addLayer({
+            id: 'route-casing',
+            type: 'line',
+            source: 'draw',
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-width': 18,
+              'line-opacity': 0,
+            },
+          })
+          map.addLayer({
             id: 'best-line',
             type: 'line',
             source: 'best',
@@ -209,7 +211,7 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
               'line-color': ['get', 'color'],
-              'line-width': 6,
+              'line-width': 12,
               'line-opacity': 0,
             },
           })
@@ -219,9 +221,9 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             source: 'draw',
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
-              'line-width': 6,
+              'line-color': '#1d4ed8',
+              'line-width': 12,
               'line-opacity': 0,
-              'line-gradient': gradientFor(0.001) as never,
             },
           })
           map.addLayer({
@@ -241,12 +243,12 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             const root = document.createElement('div')
             root.className = 'map-pin'
             const chip = document.createElement('div')
-            chip.className = `map-chip is-waiting${index === 2 ? ' chip-left' : ''}${index === 0 ? ' chip-up' : ''}`
+            chip.className = `map-chip is-waiting chip-${index}`
             chip.textContent = stop.text
             root.appendChild(chip)
             new maplibregl.Marker({
               element: root,
-              anchor: index === 2 ? 'right' : 'left',
+              anchor: index === 3 ? 'left' : 'right',
             })
               .setLngLat([stop.lng, stop.lat])
               .addTo(map)
@@ -282,7 +284,7 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             })
 
           const overviewCamera = () => {
-            const camera = map.cameraForBounds(overviewBounds, { padding: overviewPadding })
+            const camera = map.cameraForBounds(overviewBounds, { padding: paddingFor() })
             const center = camera?.center
             const lng = center && 'lng' in center ? center.lng : Array.isArray(center) ? center[0] : -76.509
             const lat = center && 'lat' in center ? center.lat : Array.isArray(center) ? center[1] : 39.01
@@ -297,37 +299,35 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
           handle = {
             setCompare(id) {
               map.setFilter('alt-line', id ? ['==', ['get', 'id'], id] : ['==', ['get', 'id'], ''])
-              map.setPaintProperty('best-line', 'line-opacity', id === 'best' ? 0.35 : 0)
+              if (!id) return
+              map.setPaintProperty('best-line', 'line-opacity', 0)
+              map.setPaintProperty('draw-line', 'line-opacity', 0)
+              map.setPaintProperty('route-casing', 'line-opacity', 0)
             },
             drawTo(progress) {
               map.setFilter('alt-line', ['==', ['get', 'id'], ''])
               const drawing = progress > 0 && progress < 1
-              map.setPaintProperty('draw-line', 'line-opacity', drawing ? 1 : 0)
-              if (drawing) {
-                map.setPaintProperty('draw-line', 'line-gradient', gradientFor(progress) as never)
-              }
-              map.setPaintProperty('best-line', 'line-opacity', progress >= 1 ? 1 : 0)
-              const reached = progress <= 0 ? 4 : stopAt.filter((at) => progress + 0.004 >= at).length
+              const drawn = progress > 0
+              const drawSource = map.getSource('draw') as { setData: (data: unknown) => void } | undefined
+              drawSource?.setData({
+                type: 'Feature',
+                properties: {},
+                geometry: { type: 'LineString', coordinates: sliceLine(bestCoords, lengths, progress) },
+              })
+              map.setPaintProperty('route-casing', 'line-opacity', drawn ? 0.96 : 0)
+              map.setPaintProperty('draw-line', 'line-opacity', drawn ? 1 : 0)
+              map.setPaintProperty('best-line', 'line-opacity', 0)
               map.setFilter('stop-dots', [
                 'all',
                 ['>=', ['to-number', ['get', 'stop_number']], 1],
-                ['<=', ['to-number', ['get', 'stop_number']], reached],
+                ['<=', ['to-number', ['get', 'stop_number']], 4],
               ])
-              chips.forEach((chip, index) => {
-                const on = index < reached
-                chip.classList.toggle('is-waiting', !on)
-                chip.classList.toggle('is-in', on)
+              chips.forEach((chip) => {
+                chip.classList.toggle('is-waiting', false)
+                chip.classList.add('is-in')
               })
               if (drawing) {
-                const tip = pointAlong(bestCoords, lengths, progress)
-                const current = map.getCenter()
-                map.jumpTo({
-                  center: [
-                    current.lng + (tip[0] - current.lng) * 0.16,
-                    current.lat + (tip[1] - current.lat) * 0.16,
-                  ],
-                  zoom: followZoom,
-                })
+                map.triggerRepaint()
               }
             },
             revealStops(count) {
@@ -359,9 +359,16 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
             },
           }
 
+          let lastW = 0
+          let lastH = 0
           const fitOverview = () => {
+            const width = mapNode.current?.clientWidth ?? 0
+            const height = mapNode.current?.clientHeight ?? 0
             map.resize()
-            map.fitBounds(overviewBounds, { padding: overviewPadding, duration: 0 })
+            if (width === lastW && height === lastH && lastW > 0) return
+            lastW = width
+            lastH = height
+            map.fitBounds(overviewBounds, { padding: paddingFor(), duration: 0 })
           }
           fitOverview()
           requestAnimationFrame(() => {
@@ -369,17 +376,14 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
           })
           resizeApi.current?.disconnect()
           resizeApi.current = new ResizeObserver(() => {
-            map.resize()
+            fitOverview()
           })
           if (mapNode.current) resizeApi.current.observe(mapNode.current)
           mapApi.current = handle
           setMapReady(true)
           setFallback(false)
           handle.revealStops(4)
-          if (reduced) {
-            handle.drawTo(1)
-            handle.revealStops(4)
-          }
+          handle.drawTo(1)
         })
       } catch {
         if (!cancelled) setFallback(true)
@@ -418,7 +422,7 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
     const drawRoute = () =>
       new Promise<void>((resolve) => {
         const started = performance.now()
-        const duration = 4600
+        const duration = 3800
         const tick = (now: number) => {
           if (cancelled) {
             resolve()
@@ -440,23 +444,23 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
       setShowTable(false)
       setShowText(false)
       mapApi.current?.setCompare(null)
-      mapApi.current?.drawTo(0)
+      mapApi.current?.drawTo(1)
       mapApi.current?.revealStops(4)
       await mapApi.current?.flyOverview()
-      await wait(280)
+      await wait(120)
       for (let i = 1; i <= 4; i += 1) {
         if (cancelled) return
         setLinks(i)
-        await wait(180)
+        await wait(110)
       }
-      await wait(420)
+      await wait(160)
       setPhase('read')
       for (let i = 1; i <= 4; i += 1) {
         if (cancelled) return
         setResolved(i)
-        await wait(160)
+        await wait(90)
       }
-      await wait(280)
+      await wait(120)
       setPhase('compare')
       const options = [
         ['pasted', 'As you sent them: 1 hr 51 min driving'],
@@ -467,24 +471,24 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
         if (cancelled) return
         mapApi.current?.setCompare(id)
         setLabel(text)
-        await wait(560)
+        await wait(320)
       }
       mapApi.current?.setCompare(null)
+      mapApi.current?.drawTo(0)
       setPhase('draw')
-      setLabel('Best order: 45 min driving')
-      await mapApi.current?.flyStop(0)
+      setLabel('Drawing the route')
       if (cancelled) return
       await drawRoute()
       if (cancelled) return
       mapApi.current?.drawTo(1)
-      await mapApi.current?.flyOverview()
+      setLabel('Best order: 45 min driving')
       if (cancelled) return
       setShowTable(true)
       setPhase('table')
       await wait(1600)
       setShowText(true)
       setPhase('done')
-      await wait(3200)
+      await wait(6400)
       if (!cancelled) setRun((value) => value + 1)
     }
 
@@ -542,7 +546,7 @@ export function RouteMapDemo({ compact = false }: { compact?: boolean }) {
                 </div>
               ) : null}
               {label ? <div className="map-label">{label}</div> : null}
-              <div className="map-legend">Traffic: clear, slower, slow</div>
+              <div className="map-legend">Clear · slower · slow</div>
             </div>
             {showTable ? (
               <div className="route-table">
