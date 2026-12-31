@@ -3,23 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <title>Chase Kincer</title>
+  </head>
+  <body>
+    <p><a id="back" href="/">Back to Chase Kincer</a></p>
     <script>
       (function () {
+        var base = location.hostname === 'chase226.github.io' ? '/tkg-links/' : '/'
+        var back = document.getElementById('back')
+        if (back) back.href = base
         var path = location.pathname
         var match = path.match(/\/aires\/thank-you\/([^/]+)\/?$/)
         if (match) {
-          location.replace('/tkg-links/aires/#/thank-you/' + match[1])
+          location.replace(base + 'aires/#/thank-you/' + match[1])
           return
         }
         if (path.indexOf('/aires') >= 0) {
-          location.replace('/tkg-links/aires/')
+          location.replace(base + 'aires/')
           return
         }
-        location.replace('/tkg-links/')
+        location.replace(base)
       })()
     </script>
-  </head>
-  <body>
-    <p><a href="/tkg-links/">Back to Chase Kincer</a></p>
   </body>
 </html>
