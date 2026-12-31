@@ -36,6 +36,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Build AIRES
+        working-directory: aires
+        run: npm ci && npm run build
+
+      - name: Copy AIRES into the Pages build
+        run: mkdir -p dist/aires && cp -R aires/dist/. dist/aires/
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
