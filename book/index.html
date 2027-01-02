@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#06070b" />
+    <title>Book a call with Chase Kincer</title>
+    <meta
+      name="description"
+      content="Book a call with Chase Kincer. Discovery Call, AI Consult, or AIRES Install for real estate agents."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Book a call with Chase Kincer" />
+    <meta
+      property="og:description"
+      content="Book a call with Chase Kincer. Discovery Call, AI Consult, or AIRES Install for real estate agents."
+    />
+    <meta property="og:image" content="../og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Book a call with Chase Kincer" />
+    <meta name="twitter:image" content="../og.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./book.css" />
+  </head>
+  <body>
+    <a class="skip" href="#calls">Skip to calls</a>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="../">
+        <img src="../media/k-navy.svg" alt="" width="28" height="18" />
+        <span>The Kincer Group</span>
+      </a>
+      <a class="top-link" href="../aires/">AIRES</a>
+    </header>
+
+    <main>
+      <section class="hero glass">
+        <img
+          class="portrait"
+          src="../media/chase.jpg"
+          alt="Chase Kincer"
+          width="900"
+          height="1126"
+        />
+        <div class="hero-copy">
+          <p class="eyebrow">Book a call</p>
+          <h1>Chase Kincer</h1>
+          <p class="intro">
+            Chase helps real estate agents run their business on
+            <em class="hl">AI</em> and runs <em class="hl">The Kincer Group</em>.
+          </p>
+        </div>
+      </section>
+
+      <section class="calls" id="calls" aria-labelledby="calls-heading">
+        <div class="calls-head">
+          <h2 id="calls-heading">Choose a <em class="hl">call</em></h2>
+          <p>Pick the conversation that fits where you are. Booking stays on this page.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card glass">
+            <p class="length">15 min</p>
+            <h3>Discovery Call</h3>
+            <p class="who">For agents who want a short look at whether AI can help their business.</p>
+            <button
+              class="book"
+              type="button"
+              data-cal-namespace="discovery-call"
+              data-cal-link="chase-kincer-q0e9r4/discovery-call"
+              data-cal-config='{"layout":"month_view","theme":"dark"}'
+            >
+              Book
+            </button>
+          </article>
+
+          <article class="card glass">
+            <p class="length">60 min</p>
+            <h3>AI Consult with Chase</h3>
+            <p class="who">For agents ready to map how AI can run parts of their real estate business.</p>
+            <button
+              class="book"
+              type="button"
+              data-cal-namespace="ai-consult"
+              data-cal-link="chase-kincer-q0e9r4/ai-consult"
+              data-cal-config='{"layout":"month_view","theme":"dark"}'
+            >
+              Book
+            </button>
+          </article>
+
+          <article class="card glass">
+            <p class="length">90 min</p>
+            <h3>AIRES Install with Chase</h3>
+            <p class="who">For agents who want AIRES bots set up with Chase in their business.</p>
+            <button
+              class="book"
+              type="button"
+              data-cal-namespace="aires-install"
+              data-cal-link="chase-kincer-q0e9r4/aires-install"
+              data-cal-config='{"layout":"month_view","theme":"dark"}'
+            >
+              Book
+            </button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>THE KINCER GROUP · MARYLAND</p>
+      <p><a href="../">Back to links</a></p>
+    </footer>
+
+    <noscript>
+      <div class="noscript glass">
+        <p>JavaScript is off. Open a call on Cal.com:</p>
+        <p><a href="https://cal.com/chase-kincer-q0e9r4/discovery-call">Discovery Call, 15 min</a></p>
+        <p><a href="https://cal.com/chase-kincer-q0e9r4/ai-consult">AI Consult with Chase, 60 min</a></p>
+        <p><a href="https://cal.com/chase-kincer-q0e9r4/aires-install">AIRES Install with Chase, 90 min</a></p>
+      </div>
+    </noscript>
+
+    <!-- Cal element-click embed code begins -->
+    <script type="text/javascript">
+      (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+      Cal("init", "discovery-call", {origin:"https://cal.com"});
+      Cal("init", "ai-consult", {origin:"https://cal.com"});
+      Cal("init", "aires-install", {origin:"https://cal.com"});
+
+      // Important: Please add the following attributes to the element that should trigger the calendar to open upon clicking.
+      // `data-cal-link="chase-kincer-q0e9r4/discovery-call"`
+      // data-cal-namespace="discovery-call"
+      // `data-cal-config='{"layout":"month_view","theme":"dark"}'`
+
+      var calUi = {
+        theme: "dark",
+        styles: { branding: { brandColor: "#2F6BFF" } },
+        hideEventTypeDetails: false,
+        layout: "month_view",
+        cssVarsPerTheme: {
+          dark: {
+            "cal-brand": "#2F6BFF",
+            "cal-brand-emphasis": "#5AA2FF",
+            "cal-brand-text": "#FFFFFF",
+            "cal-bg": "#12151C",
+            "cal-bg-emphasis": "#1E232C",
+            "cal-bg-subtle": "#282E39",
+            "cal-text": "#F5F5F3",
+            "cal-text-emphasis": "#FFFFFF",
+            "cal-border-booker": "rgba(255,255,255,0.16)",
+            "radius": "16px"
+          }
+        }
+      };
+
+      Cal.ns["discovery-call"]("ui", calUi);
+      Cal.ns["ai-consult"]("ui", calUi);
+      Cal.ns["aires-install"]("ui", calUi);
+    </script>
+    <!-- Cal element-click embed code ends -->
+  </body>
+</html>
