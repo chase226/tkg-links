@@ -6,6 +6,8 @@ Live: https://links.thekincergroup.com/
 
 AIRES sales page: https://links.thekincergroup.com/aires/
 
+Booking page: https://links.thekincergroup.com/book/
+
 The AIRES app lives in `aires/`. Stripe payment links stay in `aires/src/config/catalog.ts` until they exist. Thank-you pages use `#/thank-you/<slug>` and also accept `/aires/thank-you/<slug>`. Delivery downloads are loaded only on those thank-you pages.
 
 ## Edit links in 10 seconds
@@ -29,4 +31,5 @@ npm run dev
 
 - Text uses `sms:+14439032271` so iPhone opens Messages to (443) 903-2271.
 - Join AIRES on Skool is the featured agents CTA.
+- Book a call opens `/book/`, which embeds Chase's Cal.com events.
 - YouTube uses the live channel `https://youtube.com/@chasekincer`.

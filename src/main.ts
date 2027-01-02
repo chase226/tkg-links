@@ -119,6 +119,10 @@ function render(): void {
               Book a 1-on-1 Consultation
             </a>
 
+            <a class="book-call" href="${escapeHtml(CONTACT.book)}" data-link-id="book-call">
+              Book a call
+            </a>
+
             <button
               class="pill pill-disabled"
               type="button"

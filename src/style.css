@@ -343,6 +343,18 @@ img {
   color: var(--navy);
 }
 
+.book-call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: -4px;
+  color: var(--harbor);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
 .pill-secondary {
   background: var(--navy-raised);
   color: var(--linen);
@@ -590,7 +602,8 @@ img {
 .feature:active,
 .explore-card:active,
 .filter:active,
-.social:active {
+.social:active,
+.book-call:active {
   transform: scale(0.98);
 }
 
@@ -600,7 +613,8 @@ img {
 .explore-card:focus-visible,
 .filter:focus-visible,
 .social:focus-visible,
-.carousel:focus-visible {
+.carousel:focus-visible,
+.book-call:focus-visible {
   outline: 2px solid var(--harbor);
   outline-offset: 2px;
 }
@@ -642,7 +656,8 @@ img {
   .feature,
   .explore-card,
   .filter,
-  .social {
+  .social,
+  .book-call {
     transition: none;
   }
 }

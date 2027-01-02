@@ -34,7 +34,7 @@ export const CONTACT = {
   sms: "sms:+14439032271",
   tel: "tel:+14439032271",
   email: "mailto:chase@thekincergroup.com",
-  book: "https://thekincergroup.com/consult/",
+  book: `${assetBase}book/`,
   contact: "https://thekincergroup.com/contact/",
 } as const;
 

@@ -21,6 +21,10 @@
           location.replace(base + 'aires/')
           return
         }
+        if (path.indexOf('/book') >= 0) {
+          location.replace(base + 'book/')
+          return
+        }
         location.replace(base)
       })()
     </script>
